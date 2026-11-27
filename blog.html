@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Blog — Prayerful Rosary | Catholic Prayer, the Rosary &amp; Devotion</title>
-  <meta name="description" content="Reflections, guides, and history from Prayerful Rosary — how to build a daily Rosary habit, the 20 mysteries explained, praying for healing, and the story of the Rosary from Saint Dominic to your smartphone." />
+  <title>Rosary Blog: Catholic Prayer Guides | Prayerful Rosary</title>
+  <meta name="description" content="Guides, reflections and history from Prayerful Rosary: building a daily Rosary habit, the 20 mysteries explained, and the story of the Rosary." />
   <meta name="keywords" content="rosary blog, catholic prayer blog, how to pray the rosary, mysteries of the rosary, daily rosary habit, prayerful rosary app" />
   <meta name="robots" content="index,follow" />
   <link rel="canonical" href="https://prayerfulrosary.github.io/blog.html" />
@@ -23,6 +23,7 @@
   <meta name="twitter:description" content="Reflections, guides, and history to help you pray the Rosary every day — with purpose." />
   <meta name="twitter:image" content="https://prayerfulrosary.github.io/marketing-assets/cathedral.jpg" />
   <meta name="theme-color" content="#1A0F08" />
+  <meta name="apple-itunes-app" content="app-id=6782238801" />
 
   <script type="application/ld+json">
   {
@@ -226,6 +227,7 @@
     }
     .posts-status.error { color: #9A2E2E; }
     .posts-status[hidden] { display: none; }
+    .pagination[hidden] { display: none; }
 
     /* ---------- PAGINATION ---------- */
     .pagination {
@@ -366,7 +368,7 @@
     <div class="nav-links">
       <a class="nav-link" href="index.html">Home</a>
       <a class="nav-link active" href="blog.html" aria-current="page">Blog</a>
-      <a class="nav-cta" href="https://apps.apple.com/us/app/prayerful-rosary/id6782238801" target="_blank" rel="noopener noreferrer" aria-label="Download Prayerful Rosary on the App Store">Download</a>
+      <a class="nav-cta" href="https://apps.apple.com/app/id6782238801?pt=__APPLE_PT__&amp;ct=web-blog&amp;mt=8" target="_blank" rel="noopener noreferrer" aria-label="Download Prayerful Rosary on the App Store">Download</a>
     </div>
   </nav>
 
@@ -383,13 +385,26 @@
 
   <!-- ===== POSTS =====
        Cards are rendered dynamically from posts.json (newest first, 18 per page).
-       To publish a new post: create its article .html, then add one entry to posts.json.
-       No edits to this file are needed as the blog grows. -->
+       To publish a new post: create its article .html, add one entry to posts.json,
+       and add its card to the static list inside #postsGrid (crawlers read that list),
+       plus a <url> in sitemap.xml. -->
   <main class="posts">
     <div class="wrap">
-      <div class="posts-grid" id="postsGrid" aria-live="polite"></div>
+      <div class="posts-grid" id="postsGrid" aria-live="polite">
+        <!-- Static list for crawlers and no-JS readers; the script below re-renders it from posts.json.
+             When you publish a post, add its card here as well as in posts.json. -->
+        <a class="post-card" href="rosary-as-mental-health-tool-faith-meets-science.html"><div class="post-cat">Faith &amp; Science</div><h2>Using the Rosary as a Mental Health Tool: Faith Meets Science</h2><p>Rhythmic prayer, the vagus nerve, cognitive reframing, and tactile grounding — the surprising neuroscience behind why the Rosary calms an anxious mind.</p><div class="post-meta"><span>June 27, 2026</span><span class="dot"></span><span>7 min read</span></div><span class="post-readmore">Read article <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+        <a class="post-card" href="catholic-prayer-apps-vs-traditional-prayer-books.html"><div class="post-cat">Faith &amp; Technology</div><h2>Catholic Prayer Apps vs. Traditional Prayer Books: What&#x27;s Better?</h2><p>Leather-bound book or smartphone? An honest head-to-head on portability, focus, and devotion — and why the answer isn&#x27;t either/or.</p><div class="post-meta"><span>June 20, 2026</span><span class="dot"></span><span>6 min read</span></div><span class="post-readmore">Read article <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+        <a class="post-card" href="luminous-mysteries-transform-your-week.html"><div class="post-cat">Mysteries &amp; Meditation</div><h2>How Meditating on the Luminous Mysteries Can Transform Your Week</h2><p>The five Mysteries of Light, prayed on Thursdays, speak directly to the mid-week grind — reclaiming identity, joy, and strength to finish strong.</p><div class="post-meta"><span>June 13, 2026</span><span class="dot"></span><span>7 min read</span></div><span class="post-readmore">Read article <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+        <a class="post-card" href="5-ways-rosary-app-strengthen-family-prayer-life.html"><div class="post-cat">Family Prayer</div><h2>5 Ways a Rosary App Can Strengthen Your Family Prayer Life</h2><p>Turn family prayer from a struggle into a peaceful daily anchor — visual aids, hands-free audio, perfect pacing, and the sanctified road trip.</p><div class="post-meta"><span>June 6, 2026</span><span class="dot"></span><span>6 min read</span></div><span class="post-readmore">Read article <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+        <a class="post-card" href="history-of-the-rosary-saint-dominic-to-smartphone.html"><div class="post-cat">Catholic History</div><h2>The History of the Rosary: From Saint Dominic to Your Smartphone</h2><p>From the medieval &quot;Poor Man&#x27;s Psalter&quot; and Saint Dominic&#x27;s vision to the Battle of Lepanto and today&#x27;s prayer apps — the epic journey of the Rosary.</p><div class="post-meta"><span>May 30, 2026</span><span class="dot"></span><span>8 min read</span></div><span class="post-readmore">Read article <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+        <a class="post-card" href="praying-the-rosary-for-healing-healthcare-workers.html"><div class="post-cat">Prayer &amp; Healing</div><h2>Praying the Rosary for Healing: A Guide for Healthcare Workers</h2><p>For nurses, physicians, and caregivers — finding spiritual renewal, fighting burnout, and interceding for patients with Mary, Health of the Sick.</p><div class="post-meta"><span>May 23, 2026</span><span class="dot"></span><span>7 min read</span></div><span class="post-readmore">Read article <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+        <a class="post-card" href="why-catholics-turning-to-prayer-apps.html"><div class="post-cat">Faith &amp; Technology</div><h2>Why Catholics Are Turning to Prayer Apps for Deeper Devotion</h2><p>A quiet counter-cultural movement is reclaiming our digital spaces. Here&#x27;s why prayer apps have become essential to modern Catholic life.</p><div class="post-meta"><span>May 16, 2026</span><span class="dot"></span><span>6 min read</span></div><span class="post-readmore">Read article <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+        <a class="post-card" href="20-mysteries-of-the-rosary-explained-beginners.html"><div class="post-cat">Learn the Rosary</div><h2>The 20 Mysteries of the Rosary Explained for Beginners</h2><p>The Joyful, Luminous, Sorrowful, and Glorious mysteries — what each one means, when to pray it, and how to meditate as a beginner.</p><div class="post-meta"><span>May 9, 2026</span><span class="dot"></span><span>8 min read</span></div><span class="post-readmore">Read article <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+        <a class="post-card" href="how-to-build-daily-rosary-habit-iphone.html"><div class="post-cat">Prayer Habits</div><h2>How to Build a Daily Rosary Habit Using Your iPhone</h2><p>Turn your iPhone from a source of distraction into an instrument of grace. A practical guide to building a sustainable, lifelong daily Rosary habit.</p><div class="post-meta"><span>May 2, 2026</span><span class="dot"></span><span>6 min read</span></div><span class="post-readmore">Read article <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      </div>
 
-      <p class="posts-status" id="postsStatus">Loading posts…</p>
+      <p class="posts-status" id="postsStatus" hidden>Loading posts…</p>
 
       <!-- pagination -->
       <nav class="pagination" id="pagination" aria-label="Blog pages" hidden>
@@ -406,8 +421,7 @@
 
   <noscript>
     <p style="text-align:center;padding:24px;color:#6B6B6B;font-family:-apple-system,sans-serif;">
-      Please enable JavaScript to browse the blog, or view the full list of articles in our
-      <a href="sitemap.xml" style="color:#9A7B2E;">sitemap</a>.
+      Every article is listed above. Written by <a href="author/mark-figueroa.html" style="color:#9A7B2E;">Mark Figueroa</a>.
     </p>
   </noscript>
 
@@ -417,7 +431,7 @@
     <div class="footer-overlay"></div>
     <h2>Pray the Rosary. Every day. With purpose.</h2>
     <p>Guided audio, captions, intentions, journals, and 100 daily motivations.</p>
-    <a class="appstore-btn" href="https://apps.apple.com/us/app/prayerful-rosary/id6782238801" target="_blank" rel="noopener noreferrer" aria-label="Download Prayerful Rosary on the App Store">
+    <a class="appstore-btn" href="https://apps.apple.com/app/id6782238801?pt=__APPLE_PT__&amp;ct=web-blog&amp;mt=8" target="_blank" rel="noopener noreferrer" aria-label="Download Prayerful Rosary on the App Store">
       <svg viewBox="0 0 17 21" fill="currentColor" aria-hidden="true"><path d="M14.06 11.13c-.02-2.34 1.91-3.47 2-3.53-1.09-1.6-2.79-1.82-3.4-1.85-1.45-.15-2.83.85-3.57.85-.74 0-1.88-.83-3.09-.81-1.59.02-3.05.92-3.87 2.34-1.65 2.85-.42 7.07 1.18 9.38.79 1.13 1.71 2.4 2.93 2.36 1.18-.05 1.62-.76 3.04-.76 1.42 0 1.82.76 3.07.74 1.27-.02 2.07-1.15 2.84-2.29.9-1.31 1.27-2.58 1.29-2.65-.03-.01-2.47-.95-2.49-3.78zM11.97 4.21c.66-.8 1.1-1.91 1-3.04-.97.04-2.13.64-2.81 1.44-.61.71-1.14 1.83-1 2.92 1.08.08 2.16-.55 2.81-1.32z"/></svg>
       <span><span class="as-sub">Download on the</span><span class="as-main">App Store</span></span>
     </a>
@@ -593,6 +607,7 @@
           .sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
         if (!posts.length) {
           statusEl.textContent = 'No posts yet — check back soon.';
+          statusEl.hidden = false;
           return;
         }
         statusEl.hidden = true;
@@ -600,7 +615,9 @@
         render(getPageFromUrl());
       })
       .catch((err) => {
+        if (grid.children.length) return; // static list already on the page
         statusEl.className = 'posts-status error';
+        statusEl.hidden = false;
         statusEl.textContent = 'Could not load posts. Please refresh the page.';
         console.error('[blog] failed to load posts.json:', err);
       });
