@@ -23,5 +23,5 @@ jobs:
           if git diff --quiet; then echo "no change"; exit 0; fi
           git config user.name "prayerfulrosary-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -am "Hero: newest daily rosary"
+          git add -A index.html links.html rosaries.json && git commit -m "Hero: newest daily rosary"
           git push

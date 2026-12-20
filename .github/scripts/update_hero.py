@@ -118,6 +118,34 @@ def update_links(index_path, v):
         print("links.html -> " + v["id"])
 
 
+ARCH_MY = re.compile(r"\b(Joyful|Sorrowful|Glorious|Luminous)\b", re.I)
+ARCH_DT = re.compile(r"(January|February|March|April|May|June|July|August|September|October|November|December) ?(\d{1,2})[,.]? (\d{4})", re.I)
+
+
+def update_archive(index_path, xml_text):
+    """Add every daily rosary in the feed to rosaries.json (date -> video), used by the week calendar.
+    Existing dates are never overwritten, so a hand fix stays put."""
+    import os
+    p = os.path.join(os.path.dirname(os.path.abspath(index_path)), "rosaries.json")
+    data = json.load(open(p, encoding="utf-8")) if os.path.exists(p) else {}
+    before = dict(data)
+    for e in ET.fromstring(xml_text).findall("a:entry", NS):
+        t = (e.findtext("a:title", "", NS) or "").strip()
+        tl = t.lower()
+        if "rosary" not in tl or "#shorts" in tl or t.startswith("LIVE") or "kids" in tl:
+            continue
+        m, d = ARCH_MY.search(t), ARCH_DT.search(t)
+        if not (m and d):
+            continue
+        month = datetime.datetime.strptime(d.group(1).capitalize(), "%B").month
+        day = datetime.date(int(d.group(3)), month, int(d.group(2))).isoformat()
+        data.setdefault(day, {"id": e.findtext("yt:videoId", "", NS), "mystery": m.group(1).capitalize()})
+    if data != before:
+        with open(p, "w", encoding="utf-8") as f:
+            json.dump(dict(sorted(data.items())), f, separators=(",", ":"))
+        print(f"rosaries.json +{len(data) - len(before)}")
+
+
 def main(argv):
     path, feed_file, today = "index.html", None, None
     args = iter(argv)
@@ -133,6 +161,7 @@ def main(argv):
             req = urllib.request.Request(FEED, headers={"User-Agent": "prayerfulrosary-site-hero/1.0"})
             xml_text = urllib.request.urlopen(req, timeout=30).read().decode("utf-8")
         v = newest_rosary(xml_text)
+        update_archive(path, xml_text)
     except Exception as ex:  # keep the last good hero
         print(f"feed unavailable, hero unchanged: {ex}")
         return 0

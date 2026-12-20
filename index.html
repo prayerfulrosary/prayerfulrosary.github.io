@@ -338,6 +338,14 @@ ul{margin:0;padding:0;list-style:none}
 .live{color:inherit}
 .live:hover h3{color:var(--gold-light)}
 .pray .textlink:hover,.post .textlink:hover{opacity:.8}
+.week-nav{display:flex;align-items:center;gap:12px}
+.week-btn{width:36px;height:36px;border-radius:50%;border:1px solid var(--night-line);color:var(--gold-light);font:22px/1 var(--f-display);display:grid;place-items:center;transition:background-color .2s}
+.week-btn:hover:not(:disabled){background:rgba(201,168,76,.14)}
+.week-btn:disabled{opacity:.3;cursor:default}
+.day a{display:grid;color:inherit}
+.day--link{cursor:pointer}
+.day:not(.day--link){opacity:.6}
+.day--today:not(.day--link){opacity:1}
 </style>
 </head>
 <body>
@@ -416,7 +424,7 @@ ul{margin:0;padding:0;list-style:none}
   <div class="wrap">
     <div class="week-head">
       <h2 id="week-title">This week's mysteries</h2>
-      <p class="label" id="week-range">December 14 – 20</p>
+      <div class="week-nav"><button type="button" id="week-prev" class="week-btn" aria-label="Previous week">‹</button><p class="label" id="week-range" aria-live="polite">December 14 – 20</p><button type="button" id="week-next" class="week-btn" aria-label="Next week" disabled>›</button></div>
     </div>
     <ul class="week-grid">
       <li class="day day--joyful">
@@ -791,22 +799,40 @@ ul{margin:0;padding:0;list-style:none}
   });
 })();
 
-/* This week's strip: dates and "Today" follow the visitor's own calendar.
-   Mysteries by weekday are fixed (Rosarium Virginis Mariae 38). */
+/* Week calendar: dates and "Today" follow the visitor's own calendar. Each day links to
+   that date's rosary video from rosaries.json (kept current by .github/scripts/update_hero.py).
+   Default mysteries by weekday: Rosarium Virginis Mariae 38. */
 (function(){
-  var days=document.querySelectorAll('.week-grid .day');if(days.length!==7)return;
-  var now=new Date(),dow=(now.getDay()+6)%7,mon=new Date(now);mon.setDate(now.getDate()-dow);
+  var grid=document.querySelector('.week-grid'),range=document.getElementById('week-range');
+  if(!grid||!range)return;
+  var WD=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],DEF=['joyful','sorrowful','glorious','luminous','sorrowful','joyful','glorious'];
   var M=['January','February','March','April','May','June','July','August','September','October','November','December'];
-  for(var i=0;i<7;i++){
-    var d=new Date(mon);d.setDate(mon.getDate()+i);
-    var el=days[i];el.querySelector('.num').textContent=d.getDate();
-    var tag=el.querySelector('.today-tag');
-    if(i===dow){el.classList.add('day--today');el.setAttribute('aria-current','date');
-      if(!tag){tag=document.createElement('span');tag.className='today-tag';tag.textContent='Today';el.insertBefore(tag,el.firstChild);}}
-    else{el.classList.remove('day--today');el.removeAttribute('aria-current');if(tag)tag.remove();}
+  var ALT={joyful:'Joyful Mysteries: the Annunciation',sorrowful:'Sorrowful Mysteries: the Crucifixion',glorious:'Glorious Mysteries: the Resurrection',luminous:'Luminous Mysteries: the Baptism of the Lord'};
+  var data={},offset=0,today=new Date();today.setHours(0,0,0,0);
+  function iso(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);}
+  function draw(){
+    var mon=new Date(today);mon.setDate(today.getDate()-((today.getDay()+6)%7)+7*offset);
+    var html='';
+    for(var i=0;i<7;i++){
+      var d=new Date(mon);d.setDate(mon.getDate()+i);
+      var r=data[iso(d)],my=(r&&r.mystery?r.mystery.toLowerCase():DEF[i]),isToday=d.getTime()===today.getTime();
+      var inner=(isToday?'<span class="today-tag">Today</span>':'')+
+        '<img src="assets/site/mystery-'+my+'.webp" alt="'+ALT[my]+'" width="480" height="268" loading="lazy">'+
+        '<div class="day-plate"><span class="wd">'+WD[i]+'</span><span class="num">'+d.getDate()+'</span><span class="my">'+my.charAt(0).toUpperCase()+my.slice(1)+(r?' · Pray':'')+'</span></div>';
+      var cls='day day--'+my+(isToday?' day--today':'')+(r?' day--link':'');
+      html+='<li class="'+cls+'"'+(isToday?' aria-current="date"':'')+'>'+
+        (r?'<a href="https://www.youtube.com/watch?v='+encodeURIComponent(r.id)+'" target="_blank" rel="noopener" aria-label="Pray the '+my+' Mysteries rosary for '+M[d.getMonth()]+' '+d.getDate()+', '+d.getFullYear()+'">'+inner+'</a>':inner)+'</li>';
+    }
+    grid.innerHTML=html;
+    var sun=new Date(mon);sun.setDate(mon.getDate()+6);
+    range.textContent=M[mon.getMonth()]+' '+mon.getDate()+' – '+(sun.getMonth()!==mon.getMonth()?M[sun.getMonth()]+' ':'')+sun.getDate()+(sun.getFullYear()!==today.getFullYear()?', '+sun.getFullYear():'');
+    document.getElementById('week-next').disabled=offset>=0;
+    document.getElementById('week-title').textContent=offset===0?"This week's mysteries":'Past rosaries';
   }
-  var sun=new Date(mon);sun.setDate(mon.getDate()+6);
-  document.getElementById('week-range').textContent=M[mon.getMonth()]+' '+mon.getDate()+' – '+(sun.getMonth()!==mon.getMonth()?M[sun.getMonth()]+' ':'')+sun.getDate();
+  document.getElementById('week-prev').addEventListener('click',function(){offset--;draw();});
+  document.getElementById('week-next').addEventListener('click',function(){if(offset<0){offset++;draw();}});
+  draw();
+  fetch('rosaries.json',{cache:'no-cache'}).then(function(r){return r.json();}).then(function(j){data=j;draw();}).catch(function(){});
 })();
 </script>
 </body>
