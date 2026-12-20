@@ -309,14 +309,19 @@ ul{margin:0;padding:0;list-style:none}
 /* ==================================================================
    9 · PARTNERS
    ================================================================== */
-.partners-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-.partner{display:grid;gap:12px;align-content:start;background:var(--paper);border:1px solid var(--paper-line);border-radius:var(--r-lg);padding:28px}
-.partner h3{font-size:22px;color:var(--ink)}
-.partner p{color:var(--ink-soft);line-height:1.55}
-.partner .disclosure{font-size:14px;color:var(--ink);border-top:1px solid var(--paper-line);padding-top:12px;margin-top:4px}
-.partner .btn,.partner .textlink{justify-self:start;margin-top:8px}
-.partner .textlink{color:var(--garnet)}
-@media (max-width:800px){.partners-grid{grid-template-columns:1fr}}
+.logo-row{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:18px}
+.logo-tile{display:grid;justify-items:center;gap:6px;width:170px;padding:22px 12px 18px;background:var(--paper);border:1px solid var(--paper-line);border-radius:var(--r-lg);color:var(--ink);text-align:center;transition:border-color .25s,transform .25s,box-shadow .25s}
+.logo-img{width:80px;height:80px;border-radius:20px;filter:grayscale(1);opacity:.75;transition:filter .25s,opacity .25s}
+.logo-wide{display:grid;place-items:center;width:140px;background:#fff;border:1px solid var(--paper-line);box-sizing:border-box}
+.logo-wide img{width:124px;height:auto}
+.logo-name{font-family:var(--f-display);font-weight:700;font-size:17px;margin-top:6px}
+.logo-kind{font-family:var(--f-label);font-weight:800;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft)}
+.logo-tile:hover,.logo-tile:focus-visible{border-color:var(--gold);transform:translateY(-3px);box-shadow:0 10px 24px rgba(26,15,8,.12)}
+.logo-tile:hover .logo-img,.logo-tile:focus-visible .logo-img{filter:none;opacity:1}
+.partners-note{max-width:640px;margin:26px auto 0;text-align:center;font-size:14px;color:var(--ink-soft)}
+.partners-note a{color:var(--garnet);text-decoration:underline}
+@media (max-width:520px){.logo-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.logo-tile{width:auto;height:100%;box-sizing:border-box}}
+@media (hover:none){.logo-img{filter:none;opacity:1}}
 
 /* ==================================================================
    10 · FOOTER
@@ -695,25 +700,21 @@ ul{margin:0;padding:0;list-style:none}
 <section class="section section--paper2" id="partners" aria-labelledby="partners-title">
   <div class="wrap">
     <div class="sec-head">
-      <p class="label label--garnet">Our partners</p>
-      <h2 id="partners-title">Partners we pray alongside</h2>
+      <p class="label label--garnet">Who we work with</p>
+      <h2 id="partners-title">Partners / Sponsors</h2>
       <hr class="rule">
     </div>
-    <div class="partners-grid">
-      <article class="partner">
-        <p class="label label--garnet">Affiliate partner</p>
-        <h3>Natura Market</h3>
-        <p>Natural foods, personal care and household products in Canada.</p>
-        <p class="disclosure">Affiliate link: we may earn a commission if you buy through it.</p>
-        <a class="textlink" href="https://naturamarket.ca/?acc=b166e4ab80647ce6a5a34e77fde678fa" target="_blank" rel="noopener sponsored">Visit Natura Market</a>
-      </article>
-      <article class="partner">
-        <p class="label label--garnet">Sponsorships</p>
-        <h3>Partner with Prayerful Rosary</h3>
-        <p>We work with Catholic brands whose products we would use in our own home. Partners can appear in our YouTube videos and on this site.</p>
-        <a class="btn btn--ink" href="mailto:prayerful.rosary@gmail.com">Work with us</a>
-      </article>
-    </div>
+    <ul class="logo-row">
+      <li><a class="logo-tile" href="https://naturamarket.ca/?acc=b166e4ab80647ce6a5a34e77fde678fa" target="_blank" rel="noopener sponsored" title="Natura Market (affiliate partner)">
+        <span class="logo-img logo-wide"><img src="assets/site/partners/natura-market.svg" alt="" width="132" height="16" loading="lazy"></span><span class="logo-name">Natura Market</span><span class="logo-kind">Affiliate partner</span></a></li>
+      <li><a class="logo-tile" href="https://aclsmed.com" target="_blank" rel="noopener sponsored" title="ACLSMED (sponsor)">
+        <img class="logo-img" src="assets/site/partners/aclsmed.webp" alt="" width="80" height="80" loading="lazy"><span class="logo-name">ACLSMED</span><span class="logo-kind">Sponsor</span></a></li>
+      <li><a class="logo-tile" href="https://akimbocam.com" target="_blank" rel="noopener sponsored" title="Akimbo Cam (sponsor)">
+        <img class="logo-img" src="assets/site/partners/akimbocam.webp" alt="" width="80" height="80" loading="lazy"><span class="logo-name">Akimbo Cam</span><span class="logo-kind">Sponsor</span></a></li>
+      <li><a class="logo-tile" href="https://cardiolens.ca" target="_blank" rel="noopener sponsored" title="CardioLens (sponsor)">
+        <img class="logo-img" src="assets/site/partners/cardiolens.webp" alt="" width="80" height="80" loading="lazy"><span class="logo-name">CardioLens</span><span class="logo-kind">Sponsor</span></a></li>
+    </ul>
+    <p class="partners-note">Natura Market is an affiliate link: we may earn a commission if you buy through it. Want to sponsor Prayerful Rosary? <a href="contact.html">Work with us</a>.</p>
   </div>
 </section>
 
@@ -752,6 +753,7 @@ ul{margin:0;padding:0;list-style:none}
       <div class="foot-col">
         <h4>Legal</h4>
         <ul>
+          <li><a href="contact.html">Contact</a></li>
           <li><a href="privacy.html">Privacy</a></li>
           <li><a href="terms.html">Terms</a></li>
           <li><a href="eula.html">EULA</a></li>

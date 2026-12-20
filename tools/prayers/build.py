@@ -195,4 +195,66 @@ with open(os.path.join(ROOT, "prayers", "index.html"), "w", encoding="utf-8") as
     f.write(page("Catholic Prayers: Rosary, Chaplets, Litanies, Novenas",
                  "How to pray the Rosary, the Divine Mercy Chaplet, the St. Michael Chaplet, litanies and novenas, step by step, each with a video to pray along with.",
                  canon, body, ld, BASE + "/marketing-assets/og-cover.jpg"))
-print("built", len(PRAYERS) + 1, "pages")
+# contact page (Web3Forms: the inbox address lives only in the Web3Forms account, never in this page)
+W3F_KEY = open(os.path.join(os.path.dirname(__file__), "web3forms_key.txt")).read().strip()
+CONTACT_CSS = """
+.cform{display:grid;gap:18px;margin:0 0 18px}
+.cform label{display:grid;gap:6px;font-family:var(--f-label);font-weight:800;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft)}
+.cform input,.cform select,.cform textarea{font:17px/1.5 var(--f-body);color:var(--ink);background:#fff;border:1px solid var(--paper-line);border-radius:var(--r);padding:12px 14px;width:100%;box-sizing:border-box}
+.cform input:focus,.cform select:focus,.cform textarea:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:var(--gold)}
+.cform textarea{min-height:170px;resize:vertical}
+.cform .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.cform .btn{justify-self:start;background:var(--garnet);color:var(--ivory);cursor:pointer}
+.cform .btn:disabled{opacity:.6;cursor:wait}
+.cmsg{margin:0 0 18px;padding:14px 18px;border-radius:var(--r);display:none}
+.cmsg.ok{display:block;background:#EEF5EC;border:1px solid #9FC29A}
+.cmsg.err{display:block;background:#FBEDEC;border:1px solid #D9A19C}
+.small{font-size:14px;color:var(--ink-soft)}
+"""
+body = f"""<section class="pg-hero"><div class="wrap">
+<p class="crumbs"><a href="/">Home</a> · Contact</p>
+<h1>Contact Prayerful Rosary</h1>
+<p class="lede">Questions about the app, the books or the daily rosary, a prayer intention, or a note for Mark and Elena. We read every message.</p>
+</div></section>
+<div class="pg-body">
+<div class="cmsg" id="cmsg" role="status" aria-live="polite"></div>
+<form class="cform" id="cform" action="https://api.web3forms.com/submit" method="POST">
+<input type="hidden" name="access_key" value="{W3F_KEY}">
+<input type="hidden" name="from_name" value="prayerfulrosary.ca contact form">
+<label>Your name<input name="name" autocomplete="name" required maxlength="100"></label>
+<label>Your email<input type="email" name="email" autocomplete="email" required maxlength="200"></label>
+<label>Topic<select name="subject">
+<option>General question</option><option>The Prayerful Rosary app</option><option>Books</option>
+<option>Prayer intention</option><option>YouTube or live streams</option><option>Partnership or media</option></select></label>
+<label>Message<textarea name="message" required maxlength="5000"></textarea></label>
+<div class="hp" aria-hidden="true"><label>Leave this empty<input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></label></div>
+<button class="btn" type="submit">Send message</button>
+</form>
+<p class="small">To share a prayer intention publicly, you can also leave it in the comments of any daily rosary on <a href="https://www.youtube.com/@PRAYERFULROSARY">YouTube</a>.</p>
+<p class="small">Your name, email and message are delivered to us by Web3Forms, a form delivery service, and are used only to reply to you. We never add you to a mailing list.</p>
+</div>
+<style>{CONTACT_CSS}</style>
+<script>
+(function(){{
+  var f=document.getElementById('cform'),m=document.getElementById('cmsg');
+  f.addEventListener('submit',function(e){{
+    e.preventDefault();
+    var b=f.querySelector('button');b.disabled=true;b.textContent='Sending...';m.className='cmsg';
+    fetch(f.action,{{method:'POST',headers:{{'Accept':'application/json'}},body:new FormData(f)}})
+      .then(function(r){{return r.json();}})
+      .then(function(j){{
+        if(j.success){{f.reset();f.style.display='none';m.className='cmsg ok';m.textContent='Thank you. Your message was sent, and we will reply as soon as we can. God bless.';}}
+        else throw new Error(j.message||'failed');
+      }})
+      .catch(function(){{m.className='cmsg err';m.textContent='Sorry, the message did not send. Please try again in a moment.';}})
+      .finally(function(){{b.disabled=false;b.textContent='Send message';}});
+  }});
+}})();
+</script>"""
+canon = BASE + "/contact.html"
+ld = {"@context": "https://schema.org", "@type": "ContactPage", "name": "Contact Prayerful Rosary", "url": canon}
+with open(os.path.join(ROOT, "contact.html"), "w", encoding="utf-8") as f:
+    f.write(page("Contact Prayerful Rosary",
+                 "Send Prayerful Rosary a message: questions about the app, the books or the daily rosary videos, a prayer intention, or a partnership request.",
+                 canon, body, ld, BASE + "/marketing-assets/og-cover.jpg"))
+print("built", len(PRAYERS) + 2, "pages")
