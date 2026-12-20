@@ -114,7 +114,7 @@ VID = {}
 tsv = os.path.join(os.path.dirname(__file__), "videos.tsv")
 for line in open(tsv, encoding="utf-8"):
     vid, up, dur, *t = line.rstrip("\n").split("\t")
-    VID[vid] = dict(upload=f"{up[:4]}-{up[4:6]}-{up[6:]}", dur=int(dur), title="\t".join(t))
+    VID[vid] = dict(upload=f"{up[:4]}-{up[4:6]}-{up[6:]}", dur=int(dur), title="\t".join(t).replace(" — ", ": ").replace("—", ", "))
 
 BY = {p["slug"]: p for p in PRAYERS}
 os.makedirs(os.path.join(ROOT, "prayers"), exist_ok=True)
