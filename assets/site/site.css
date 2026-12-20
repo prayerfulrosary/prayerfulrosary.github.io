@@ -270,18 +270,21 @@ ul{margin:0;padding:0;list-style:none}
 /* ==================================================================
    9 · PARTNERS
    ================================================================== */
-.logo-row{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:18px}
-.logo-tile{display:grid;justify-items:center;gap:6px;width:170px;padding:22px 12px 18px;background:var(--paper);border:1px solid var(--paper-line);border-radius:var(--r-lg);color:var(--ink);text-align:center;transition:border-color .25s,transform .25s,box-shadow .25s}
-.logo-img{width:80px;height:80px;border-radius:20px;filter:grayscale(1);opacity:.75;transition:filter .25s,opacity .25s}
-.logo-wide{display:grid;place-items:center;width:140px;background:#fff;border:1px solid var(--paper-line);box-sizing:border-box}
-.logo-wide img{width:124px;height:auto}
-.logo-name{font-family:var(--f-display);font-weight:700;font-size:17px;margin-top:6px}
-.logo-kind{font-family:var(--f-label);font-weight:800;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft)}
+.logo-row{list-style:none;margin:0 auto;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;max-width:980px}
+.logo-tile{display:flex;align-items:center;gap:20px;height:100%;box-sizing:border-box;padding:20px 22px;background:var(--paper);border:1px solid var(--paper-line);border-radius:var(--r-lg);color:var(--ink);transition:border-color .25s,transform .25s,box-shadow .25s}
+.logo-img{flex:none;width:80px;height:80px;border-radius:20px;filter:grayscale(1);opacity:.75;transition:filter .25s,opacity .25s}
+.logo-wide{display:grid;place-items:center;width:120px;background:#fff;border:1px solid var(--paper-line);box-sizing:border-box}
+.logo-wide img{width:106px;height:auto}
+.logo-tile>.logo-img:not(.logo-wide){margin:0 20px}
+.logo-txt{display:grid;gap:3px;min-width:0}
+.logo-name{font-family:var(--f-display);font-weight:700;font-size:19px;line-height:1.15}
+.logo-kind{font-family:var(--f-label);font-weight:800;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--garnet)}
+.logo-desc{font-size:15px;line-height:1.45;color:var(--ink-soft);margin-top:3px}
 .logo-tile:hover,.logo-tile:focus-visible{border-color:var(--gold);transform:translateY(-3px);box-shadow:0 10px 24px rgba(26,15,8,.12)}
 .logo-tile:hover .logo-img,.logo-tile:focus-visible .logo-img{filter:none;opacity:1}
 .partners-note{max-width:640px;margin:26px auto 0;text-align:center;font-size:14px;color:var(--ink-soft)}
 .partners-note a{color:var(--garnet);text-decoration:underline}
-@media (max-width:520px){.logo-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.logo-tile{width:auto;height:100%;box-sizing:border-box}}
+@media (max-width:760px){.logo-row{grid-template-columns:1fr;gap:12px}.logo-tile{padding:16px;gap:16px}.logo-img{width:64px;height:64px;border-radius:16px}.logo-wide{width:96px}.logo-wide img{width:84px}.logo-tile>.logo-img:not(.logo-wide){margin:0 16px}}
 @media (hover:none){.logo-img{filter:none;opacity:1}}
 
 /* ==================================================================
